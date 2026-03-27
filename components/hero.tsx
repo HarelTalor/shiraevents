@@ -31,7 +31,7 @@ export function Hero() {
       <div className="relative z-10 container mx-auto px-6 text-center flex flex-col items-center justify-center h-full pb-16">
 
         {/* Brand Name - Luxury Serif */}
-        <p className="font-serif italic text-white/90 tracking-[0.3em] text-xl md:text-3xl lg:text-4xl mb-4 drop-shadow-lg">
+        <p className="font-serif italic text-white/90 tracking-[0.3em] text-3xl md:text-5xl lg:text-6xl mb-4 drop-shadow-lg">
           Shira Balloons
         </p>
 

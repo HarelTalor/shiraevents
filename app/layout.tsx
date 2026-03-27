@@ -20,6 +20,10 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: 'שירה בלונים | עיצוב אירועים וקירות בלונים פרימיום',
   description: 'עיצוב קירות בלונים מותאמים אישית וחבילות אירועים יוקרתיות. שירה בלונים (SHIRA BALLOONS) - הופכים כל חגיגה לאומנות בלתי נשכחת.',
+  icons: {
+    icon: '/images/shira_logo_white.png',
+    apple: '/images/shira_logo_white.png',
+  },
 }
 
 export default function RootLayout({
