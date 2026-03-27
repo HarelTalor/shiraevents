@@ -12,7 +12,6 @@ import { ScrollReveal } from "@/components/scroll-reveal"
 export default function Home() {
   return (
     <main className="min-h-screen">
-      <Header />
       <Hero />
       <ScrollReveal>
         <Gallery />
@@ -29,7 +28,6 @@ export default function Home() {
       <ScrollReveal>
         <Contact />
       </ScrollReveal>
-      <Footer />
       <WhatsappFab />
     </main>
   )

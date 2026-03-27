@@ -1,81 +1,72 @@
-import { ArrowLeft } from "lucide-react"
+'use client'
+
+import Image from "next/image"
+import { Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const services = [
-  {
-    number: "01",
-    emoji: "🎉",
-    title: "קיר מעוצב לימי הולדת",
-    description: "חגיגה בלתי נשכחת עם קיר בלונים שמותאם אישית לילד או לילדת יום ההולדת. מושלם לתמונות ולזיכרונות מתוקים.",
-  },
-  {
-    number: "02",
-    emoji: "🧸",
-    title: "עיצוב קיר ברית",
-    description: "עיצוב עדין ומרגש לרגל הולדת הבן או הבת. עיצובים רכים שמכניסים אהבה וחום לאירוע המיוחד שלכם.",
-  },
-  {
-    number: "03",
-    emoji: "✨",
-    title: "עיצוב בר\\בת מצווה",
-    description: "חוגגים גיל מצוות בסטייל! עיצוב מותאם לנושא האירוע שישדרג את החלל וישאיר את האורחים פעורי פה.",
-  },
-  {
-    number: "04",
-    emoji: "💍",
-    title: "הצעות נישואין",
-    description: "עיצוב רומנטי ומרגש להצעת נישואים בלתי נשכחת. קישוטי בלונים, פרחים ותאורה שיהפכו את הרגע לקסום.",
-  },
-  {
-    number: "05",
-    emoji: "💎",
-    title: "כל עיצוב להפוך מסיבה ליוקרתית יותר",
-    description: "הטאצ'ים הקטנים שעושים את ההבדל הגדול. עיצוב שמשדרג כל חגיגה אלגנטית, אירוע חברה או מסיבה פרטית לבלתי רגילה.",
-  },
+  { id: 1, title: "שם שירות 1", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
+  { id: 2, title: "שם שירות 2", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
+  { id: 3, title: "שם שירות 3", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
+  { id: 4, title: "שם שירות 4", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
+  { id: 5, title: "שם שירות 5", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
+  { id: 6, title: "שם שירות 6", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
+  { id: 7, title: "שם שירות 7", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
+  { id: 8, title: "שם שירות 8", description: "תיאור קצר וקולע של השירות המוצע כאן בצורה אלגנטית ומקצועית.", image: "/images/gallery-5.jpg" },
 ]
 
 export function Services() {
   return (
-    <section id="services" className="py-24 md:py-32 bg-background">
+    <section id="services" className="py-24 bg-background/50" dir="rtl">
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
-            השירותים שלנו
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 leading-tight uppercase tracking-tighter">
+            שירותי עיצוב <span className="text-primary italic">פרימיום</span>
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            מגוון רחב של שירותי עיצוב בלונים וקירות לכל סוגי האירועים
+          <p className="text-lg text-foreground/50 font-medium leading-relaxed">
+            אנחנו מציעים פתרונות עיצוב יצירתיים המשלבים אומנות ויוקרה לכל סוגי האירועים.
           </p>
         </div>
 
-        <div className="space-y-2">
-          {services.map((service) => (
+        <div className="max-w-5xl mx-auto space-y-4 mb-20 px-4">
+          {services.map((service, index) => (
             <div
-              key={service.number}
-              className="group border-b border-border pb-6 pt-6 cursor-pointer rounded-2xl px-4 hover:bg-primary/5 transition-colors duration-300"
+              key={service.id}
+              className={`group relative overflow-hidden p-4 md:p-8 rounded-[2rem] md:rounded-[3rem] border border-border/30 transition-all duration-700 hover:shadow-2xl flex flex-row items-center gap-4 md:gap-16 ${
+                index % 2 === 0 
+                  ? "bg-white" 
+                  : "bg-primary/[0.03] border-primary/5 md:flex-row-reverse"
+              }`}
             >
-              <div className="flex items-start gap-6 md:gap-10">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-3xl group-hover:scale-125 transition-transform duration-300">{service.emoji}</span>
-                  <span className="text-sm font-bold text-primary/40 group-hover:text-primary transition-colors tabular-nums">{service.number}</span>
+              {/* Image Side - Compact on Mobile */}
+              <div className="flex-shrink-0 w-20 h-20 md:w-1/3 md:aspect-[4/3] relative rounded-2xl md:rounded-[2.5rem] overflow-hidden shadow-lg group-hover:scale-[1.05] transition-transform duration-700">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+              </div>
+
+              {/* Content Side */}
+              <div className="flex-1 text-right space-y-1 md:space-y-4">
+                <div className="hidden md:inline-block p-1 px-3 bg-primary/10 rounded-full">
+                  <Sparkles size={14} className="text-primary" />
                 </div>
-                <div className="flex-1">
-                  <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors tracking-tight">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed max-w-2xl">
-                    {service.description}
-                  </p>
-                </div>
-                <ArrowLeft className="text-muted-foreground group-hover:text-primary group-hover:-translate-x-2 transition-all mt-2 hidden md:block" />
+                <h3 className="text-lg md:text-3xl lg:text-4xl font-black text-foreground tracking-tight group-hover:text-primary transition-colors leading-tight">{service.title}</h3>
+                <p className="text-foreground/60 text-xs md:text-lg lg:text-xl font-bold leading-relaxed line-clamp-2 md:line-clamp-none">
+                  {service.description}
+                </p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="text-center mt-14">
-          <Button asChild size="lg" className="rounded-full px-10 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg text-base">
-            <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972500000000"}`} target="_blank" rel="noopener noreferrer">
-              קבלו הצעת מחיר
+        <div className="text-center">
+          <Button asChild size="lg" className="rounded-full px-12 py-7 text-xl font-black bg-primary text-white shadow-xl hover:scale-105 transition-all">
+            <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972547429766"}`} target="_blank" rel="noopener noreferrer">
+              התחילו לתכנן את האירוע
             </a>
           </Button>
         </div>

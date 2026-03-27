@@ -2,100 +2,117 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
+import { Menu, X, Instagram } from "lucide-react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Playfair_Display } from "next/font/google"
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500"] })
 
 const navItems = [
   { label: "ראשי", href: "#" },
   { label: "גלריה", href: "#gallery" },
   { label: "שירותים", href: "#services" },
-  { label: "אודות", href: "#about" },
+  { label: "החזון", href: "#about" },
   { label: "צור קשר", href: "#contact" },
 ]
 
 export function Header() {
+  const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [isHydrated, setIsHydrated] = useState(false)
 
   useEffect(() => {
-    setIsHydrated(true)
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-6 py-2">
+    <header 
+      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? "bg-foreground/95 backdrop-blur-2xl py-3 border-b border-white/5 shadow-2xl" 
+          : "bg-transparent py-6"
+      }`}
+    >
+      <div className="container mx-auto px-6">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity" onClick={(e) => !isHydrated && e.preventDefault()}>
-            <span className={`text-2xl font-bold tracking-wider text-primary ${playfair.className}`}>SHIRA BALLOONS</span>
+          <Link href="/" className="relative z-10 hover:opacity-80 transition-opacity">
+            <div className="relative h-14 md:h-16 w-48 md:w-64 mix-blend-screen scale-125 origin-right">
+              <Image
+                src="/images/shira_logo_white.png"
+                alt="SHIRA BALLOONS"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-10">
             {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-foreground/80 hover:text-primary transition-colors font-medium"
-                onClick={(e) => !isHydrated && e.preventDefault()}
+                className={`text-sm font-bold tracking-widest uppercase transition-colors ${
+                  isScrolled ? "text-white/70 hover:text-primary" : "text-white/90 hover:text-white"
+                }`}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:block">
-            <Button asChild className="rounded-full px-6">
+          <div className="hidden md:flex items-center gap-6">
+            <a 
+              href="https://instagram.com/shira_balloons" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className={`transition-colors ${isScrolled ? "text-white/50 hover:text-white" : "text-white/70 hover:text-white"}`}
+            >
+              <Instagram size={20} />
+            </a>
+            <Button asChild className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 h-12 font-bold shadow-xl border-0">
               <a
-                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972500000000"}`}
+                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972547429766"}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                התייעצות בוואטסאפ
+                הזמנת עיצוב
               </a>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden p-2 text-white"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "סגור תפריט" : "פתח תפריט"}
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <nav className="md:hidden pt-6 pb-4 flex flex-col gap-4">
+        {/* Mobile Menu */}
+        <div className={`md:hidden absolute top-full left-0 right-0 bg-foreground backdrop-blur-3xl border-t border-white/5 transition-all duration-500 overflow-hidden ${
+          mobileMenuOpen ? "max-h-screen opacity-100 py-10" : "max-h-0 opacity-0"
+        }`}>
+          <nav className="flex flex-col items-center gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-foreground/80 hover:text-primary transition-colors font-medium text-lg"
-                onClick={(e) => {
-                  if (!isHydrated) e.preventDefault()
-                  setMobileMenuOpen(false)
-                }}
+                className="text-white/80 hover:text-primary transition-colors font-bold text-2xl tracking-tighter"
+                onClick={() => setMobileMenuOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-            <Button asChild className="rounded-full mt-4">
-              <a
-                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972500000000"}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                התייעצות בוואטסאפ
+            <Button asChild className="rounded-full mt-4 w-64 h-16 text-xl font-bold bg-primary text-white">
+              <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972547429766"}`} target="_blank" rel="noopener noreferrer">
+                שלחו וואטסאפ
               </a>
             </Button>
           </nav>
-        )}
+        </div>
       </div>
     </header>
   )

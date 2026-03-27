@@ -1,101 +1,21 @@
 'use client'
 
-import Image from "next/image"
 import { useState, useEffect } from "react"
-import { Instagram, ExternalLink, X } from "lucide-react"
+import Image from "next/image"
+import { X, Instagram, ExternalLink } from "lucide-react"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { createPortal } from "react-dom"
 
 const galleryImages = [
-
-  {
-    id: 1,
-    src: "/images/demo-balloons.png",
-    alt: "עיצוב בלונים מרהיב - שירה אירועים",
-    caption: "עיצוב שמשדרג כל חגיגה ✨",
-    likes: "3,450",
-    comments: "182"
-  },
-  {
-    id: 2,
-    src: "/images/demo-balloons.png",
-    alt: "סידור בלונים בצבעי קרם",
-    caption: "תוספת אלגנטית ומיוחדת 💕",
-    likes: "2,041",
-    comments: "118"
-  },
-  {
-    id: 3,
-    src: "/images/demo-balloons.png",
-    alt: "מעמד בלונים מעוצב",
-    caption: "טאצ' ייחודי שמקפיץ את החלל 🎈",
-    likes: "1,845",
-    comments: "92"
-  },
-  {
-    id: 4,
-    src: "/images/demo-balloons.png",
-    alt: "עיצוב בלונים יוקרתי",
-    caption: "אווירה בלתי נשכחת עם עיצוב מדויק 🌟",
-    likes: "2,674",
-    comments: "185"
-  },
-  {
-    id: 5,
-    src: "/images/demo-balloons.png",
-    alt: "עיצוב קיר בלונים",
-    caption: "שילוב צבעים מושלם 🎈",
-    likes: "1,920",
-    comments: "105"
-  },
-  {
-    id: 6,
-    src: "/images/demo-balloons.png",
-    alt: "קשת בלונים חגיגית ליומולדת",
-    caption: "עיצוב מושלם שמוסיף חמימות ושמחה לכל אירוע ✨",
-    likes: "3,124",
-    comments: "156"
-  },
-  {
-    id: 7,
-    src: "/images/demo-balloons.png",
-    alt: "הצעת נישואין מרגשת",
-    caption: "הרגע המיוחד שלכם בעיצוב בלתי נשכח 💍",
-    likes: "4,832",
-    comments: "390"
-  },
-  {
-    id: 8,
-    src: "/images/demo-balloons.png",
-    alt: "קיר בלונים קלאסי",
-    caption: "תוספת מדהימה לאירוע שלכם 🌟",
-    likes: "2,150",
-    comments: "134"
-  },
-  {
-    id: 9,
-    src: "/images/demo-balloons.png",
-    alt: "קיר צילום מבלונים",
-    caption: "הרקע המושלם לתמונות שלכם 📸",
-    likes: "2,891",
-    comments: "210"
-  },
-  {
-    id: 10,
-    src: "/images/demo-balloons.png",
-    alt: "קשת בלונים יפהפייה",
-    caption: "לעצב את השמחה שלכם 💖",
-    likes: "2,315",
-    comments: "142"
-  },
-  {
-    id: 11,
-    src: "/images/demo-balloons.png",
-    alt: "הצעת נישואין רומנטית",
-    caption: "רגעים של קסם ואהבה טהורה 💍",
-    likes: "4,521",
-    comments: "342"
-  }
+  { id: 1, src: "/images/gallery-1.jpg", alt: "עיצוב קיר בלונים יוקרתי", caption: "עיצוב שמשדרג כל חגיגה ✨", likes: "3,450", comments: "182" },
+  { id: 2, src: "/images/new-gallery-1.png", alt: "קיר בלונים ורוד וזהב", caption: "יוקרה בכל פרט ופרט 💕", likes: "4,120", comments: "245" },
+  { id: 3, src: "/images/gallery-3.jpg", alt: "בלונים לאירוע חברה", caption: "טאץ' ייחודי שמקפיץ את החלל 🎈", likes: "1,845", comments: "92" },
+  { id: 4, src: "/images/gallery-4.jpg", alt: "עיצוב כניסה מרשים", caption: "אווירה בלתי נשכחת עם עיצוב מדויק 🌟", likes: "2,674", comments: "185" },
+  { id: 5, src: "/images/new-gallery-2.png", alt: "בלוני בועה עם נוצות", caption: "קלילות ואלגנטיות 🎈", likes: "3,890", comments: "198" },
+  { id: 6, src: "/images/gallery-6.jpg", alt: "קשת בלונים חגיגית", caption: "עיצוב מושלם שמוסיף חמימות ✨", likes: "3,124", comments: "156" },
+  { id: 7, src: "/images/gallery-5.jpg", alt: "עיצוב יוקרתי", caption: "השראה לכל אירוע 📸", likes: "2,891", comments: "210" },
+  { id: 8, src: "/images/gallery-1.jpg", alt: "סידור בלונים פרימיום", caption: "לעצב את השמחה שלכם 💖", likes: "2,315", comments: "142" },
+  { id: 9, src: "/images/gallery-3.jpg", alt: "אומנות בבלונים", caption: "דיוק ויוקרה 🎈", likes: "1,920", comments: "105" },
 ]
 
 export function Gallery() {
@@ -108,125 +28,97 @@ export function Gallery() {
   }, [])
 
   return (
-    <section id="gallery" className="py-20 md:py-28 section-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="gallery" className="py-24 bg-background">
+      <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="max-w-2xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
-            גלריית עבודות
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-foreground mb-6 tracking-tighter uppercase">
+            גלריית <span className="text-primary italic">ההשראה</span> שלנו
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-            כל עיצוב הוא סיפור של שמחה ויופי. בואו נראה כמה חגיגות מזכרות שיצרנו
+          <p className="text-lg text-foreground/50 font-medium leading-relaxed mb-8">
+            כל עיצוב הוא סיפור של שמחה ואומנות.
           </p>
           <a
             href="https://instagram.com/shira_balloons"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-foreground text-background px-5 py-3 rounded-full text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors shrink-0"
+            className="inline-flex items-center gap-3 bg-foreground text-white px-8 py-4 rounded-full text-sm font-bold hover:bg-primary transition-all shadow-xl group"
           >
-            <Instagram size={18} />
+            <Instagram size={20} />
             @shira_balloons
-            <ExternalLink size={14} className="opacity-60" />
+            <ExternalLink size={16} className="opacity-40 group-hover:opacity-100 transition-opacity" />
           </a>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="mb-12 space-y-4">
-          {[
-            { row: [0], span: "full" },          // Row 1: image 0 (1 square)
-            { row: [1, 2], span: "half" },       // Row 2: images 1-2 (2 squares)
-            { row: [3], span: "full" },          // Row 3: image 3 (1 square)
-            { row: [4, 5], span: "half" },       // Row 4: images 4-5 (2 squares)
-            { row: [6], span: "full" },          // Row 5: image 6 (1 square)
-            { row: [7, 8], span: "half" },       // Row 6: images 7-8 (2 squares)
-            { row: [9, 10], span: "half" },      // Row 7: images 9-10 (2 squares)
-          ].map((rowConfig, rowIndex) => (
-            <div
-              key={rowIndex}
-              className={rowConfig.span === "full" ? "w-full" : "grid grid-cols-2 gap-4"}
-            >
-              {rowConfig.row.map((imageIndex) => {
-                const image = galleryImages[imageIndex]
-                return (
-                  <ScrollReveal key={image.id} type="pop" delay={(imageIndex % 3) * 150}>
-                    <button
-                      onClick={() => {
-                        setSelected(image)
-                        setShowLightbox(true)
-                      }}
-                      className="group block w-full rounded-xl overflow-hidden bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shadow-sm hover:shadow-xl transition-shadow duration-300"
-                    >
-                      {/* padding-top:100% forces a square regardless of content */}
-                      <div className="relative w-full" style={{ paddingTop: "100%" }}>
-                        <Image
-                          src={image.src}
-                          alt={image.alt}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                        {/* Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                          <p className="text-white text-sm font-semibold line-clamp-2 mb-2">{image.caption}</p>
-                          <div className="flex items-center gap-4 text-white text-xs">
-                            <span>♥ {image.likes}</span>
-                            <span>💬 {image.comments}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </button>
-                  </ScrollReveal>
-                )
-              })}
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="flex justify-center">
-          <a
-            href="https://instagram.com/shira_balloons"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary font-semibold text-sm underline underline-offset-4 hover:text-foreground transition-colors"
-          >
-            <Instagram size={16} />
-            עקבו אחרינו באינסטגרם לעוד השראה
-          </a>
+        {/* Gallery Grid - 1 big, 2 small repeating */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 auto-rows-[150px] md:auto-rows-[250px]">
+          {galleryImages.map((image, index) => {
+            const isBig = index % 3 === 0;
+            return (
+              <ScrollReveal 
+                key={image.id + index} 
+                type="pop" 
+                delay={index * 100}
+                className={`${isBig ? "col-span-2 row-span-2" : "col-span-1 row-span-1"}`}
+              >
+                <button
+                  onClick={() => {
+                    setSelected(image)
+                    setShowLightbox(true)
+                  }}
+                  className="group relative w-full h-full rounded-[2.5rem] overflow-hidden cursor-pointer shadow-luxe hover:scale-[1.02] transition-all duration-700 bg-muted focus:outline-none"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    className="object-cover transition-all duration-1000 group-hover:scale-110 group-hover:rotate-1"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 text-right">
+                    <p className={`text-white font-black leading-tight mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ${isBig ? "text-xl" : "text-sm"}`}>{image.caption}</p>
+                    <div className="flex items-center gap-4 text-white/60 text-[10px] font-bold uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                      <span>♥ {image.likes}</span>
+                      <span>💬 {image.comments}</span>
+                    </div>
+                  </div>
+                </button>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
 
       {/* Lightbox */}
       {showLightbox && mounted && createPortal(
         <div
-          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-foreground/95 backdrop-blur-3xl flex items-center justify-center p-4"
           onClick={() => setShowLightbox(false)}
         >
           <button
             onClick={() => setShowLightbox(false)}
-            className="absolute top-4 right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
-            aria-label="סגור"
+            className="absolute top-8 right-8 text-white hover:rotate-90 transition-transform duration-500"
           >
-            <X size={24} />
+            <X size={40} />
           </button>
 
           <div
-            className="bg-background rounded-xl overflow-hidden max-w-2xl w-full shadow-2xl"
+            className="bg-white rounded-[3rem] overflow-hidden max-w-4xl w-full shadow-[0_50px_100px_rgba(0,0,0,0.5)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative bg-muted overflow-hidden w-full" style={{ paddingTop: "100%" }}>
+            <div className="relative aspect-square md:aspect-video bg-muted overflow-hidden">
               <Image
                 src={selected.src}
                 alt={selected.alt}
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
-            <div className="p-5 flex items-center justify-between">
+            <div className="p-10 flex items-center justify-between text-right">
               <div>
-                <p className="text-foreground font-semibold text-sm">@shira_balloons</p>
-                <p className="text-muted-foreground text-sm mt-0.5">{selected.caption}</p>
+                <p className="text-foreground font-black text-xl mb-1">@shira_balloons</p>
+                <p className="text-foreground/60 text-lg font-medium">{selected.caption}</p>
               </div>
+              <Instagram className="text-primary" size={32} />
             </div>
           </div>
         </div>,

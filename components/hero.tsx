@@ -1,83 +1,94 @@
+'use client'
+
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { ArrowDown, Sparkles, Star } from "lucide-react"
-import { Playfair_Display } from "next/font/google"
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500"] })
+import { Sparkles, ChevronDown } from "lucide-react"
 
 export function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Full-bleed Background Image (From Version 2) */}
+    <section id="hero" className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-background">
+
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/demo-balloons.png"
-          alt="עיצוב בלונים יוקרתי של שירה אירועים"
+          src="/images/gallery-4.jpg"
+          alt="SHIRA BALLOONS - Luxury Event Design"
           fill
-          className="object-cover"
+          className="object-cover object-[center_30%] blur-[1.5px] saturate-[1.4] brightness-[0.95] contrast-[1.1]"
           priority
         />
-        <div className="absolute inset-0 bg-foreground/35" />
-        {/* Blend seamlessly into the next section */}
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent pointer-events-none" />
       </div>
 
-      {/* Content (From Version 1) */}
-      <div className="relative z-10 container mx-auto px-6 text-center pt-24">
-        {/* Laya Brand Title - Absolute positioning so it doesn't push the badge down */}
-        <div className="absolute -top-10 md:-top-16 lg:-top-24 left-1/2 -translate-x-1/2 w-full animate-fade-up">
-          <h2 
-            className={`text-6xl md:text-7xl lg:text-[7rem] text-white font-medium tracking-[0.25em] drop-shadow-xl ${playfair.className}`}
-          >
-            SHIRA BALLOONS
-          </h2>
-        </div>
+      {/* Gradient Overlay - dark at bottom for text contrast, lighter at top to show image */}
+      {/* Rich cinematic overlay — warm shimmer at top, deep dark at bottom */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/10 via-black/25 to-black/75" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent" />
 
-        {/* Floating celebration badge */}
-        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 shadow-md">
-          <Star size={14} className="text-white fill-white" />
-          <span className="text-sm font-semibold text-white tracking-wide">עיצוב בלונים יוקרתי לאירועים</span>
-          <Star size={14} className="text-white fill-white" />
-        </div>
+      {/* Bottom fade to page background */}
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background via-background/50 to-transparent z-0" />
 
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-balance tracking-tight leading-tight">
-          <span className="block mb-2 drop-shadow-sm">יוצרים קסם</span>
-          <span
-            className="block drop-shadow-md"
-            style={{
-              background: "linear-gradient(135deg, #f5a882 0%, #ffffff 50%, #f5a882 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            לרגעים שלכם ✨
-          </span>
-        </h1>
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-6 text-center flex flex-col items-center justify-center h-full pb-16">
 
-        <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 leading-relaxed text-pretty drop-shadow-sm">
-          עיצוב קירות מותאמים אישית ובלונים יוקרתיים לכל אירוע.{" "}
-          אנחנו יוצרים אווירה של שמחה וקסם עם מוצרים איכותיים שיהפכו את האירוע שלכם לבלתי נשכח.
+        {/* Brand Name - Luxury Serif */}
+        <p className="font-serif italic text-white/90 tracking-[0.3em] text-xl md:text-3xl lg:text-4xl mb-4 drop-shadow-lg">
+          Shira Balloons
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Button asChild size="lg" className="rounded-full px-8 text-lg shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground border-0">
-            <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972500000000"}`} target="_blank" rel="noopener noreferrer">
-              דברו איתנו בוואטסאפ
+        {/* Main Headline */}
+        <h1 className="font-black text-white text-4xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight mb-6 drop-shadow-[0_8px_32px_rgba(0,0,0,0.6)] uppercase">
+          <span className="block">הופכים רגעים</span>
+          <span className="text-primary italic drop-shadow-xl">לקסם בלתי נשכח</span>
+        </h1>
+
+        {/* Subheadline */}
+        <p className="text-white/85 text-base md:text-xl font-semibold max-w-xl mx-auto mb-10 drop-shadow-md leading-relaxed">
+          תכנון ועיצוב אירועי יוקרה, קירות בלונים ואומנות בתנועה.
+        </p>
+
+        {/* CTAs */}
+        <div className="flex flex-col sm:flex-row gap-4 md:gap-6 items-center justify-center">
+          <Button
+            asChild
+            size="lg"
+            className="rounded-full px-10 py-6 md:px-14 md:py-8 text-base md:text-xl font-black border-0 text-white
+              bg-gradient-to-r from-primary via-[#ffb7b9] to-primary bg-[length:200%_auto]
+              hover:bg-right shadow-[0_12px_40px_rgba(229,152,155,0.55)]
+              transition-all duration-500 hover:scale-105 active:scale-95
+              group relative overflow-hidden"
+          >
+            <a
+              href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972547429766"}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2"
+            >
+              <span className="relative z-10">הזמינו עיצוב פרימיום</span>
+              <Sparkles className="relative z-10 group-hover:rotate-12 transition-transform" size={20} />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:animate-shine" />
             </a>
           </Button>
-          <Button asChild variant="outline" size="lg" className="rounded-full px-8 text-lg bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white hover:text-primary transition-colors">
-            <a href="#gallery">צפו בעבודות שלנו</a>
+
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="rounded-full px-8 py-6 md:px-10 md:py-8 text-sm md:text-base font-bold
+              bg-white/10 backdrop-blur-md border-white/40 text-white
+              hover:bg-white/20 transition-all duration-400"
+          >
+            <a href="#gallery">ראו את הגלריה</a>
           </Button>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 animate-bounce">
-        <a href="#gallery">
-          <ArrowDown className="text-white/80 hover:text-white transition-colors" size={32} />
-        </a>
+      {/* Jumping Pink Arrow */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+        <div className="w-10 h-10 rounded-full bg-primary/25 backdrop-blur-sm flex items-center justify-center border border-primary/40">
+          <ChevronDown className="text-primary" size={22} />
+        </div>
       </div>
+
     </section>
   )
 }

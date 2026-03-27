@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Assistant, DM_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { Header } from '@/components/header'
+import { Footer } from '@/components/footer'
 
 const assistant = Assistant({ 
   subsets: ['hebrew', 'latin'],
@@ -16,8 +18,8 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'שירה אירועים | SHIRA BALLOONS - עיצוב בלונים לאירועים',
-  description: 'שירה אירועים (SHIRA BALLOONS) - עיצוב קירות ובלונים מותאמים אישית לכל אירוע. יוצרים אווירה של שמחה וקסם עם עיצובים יוקרתיים.',
+  title: 'שירה בלונים | עיצוב אירועים וקירות בלונים פרימיום',
+  description: 'עיצוב קירות בלונים מותאמים אישית וחבילות אירועים יוקרתיות. שירה בלונים (SHIRA BALLOONS) - הופכים כל חגיגה לאומנות בלתי נשכחת.',
 }
 
 export default function RootLayout({
@@ -27,8 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="he" dir="rtl">
-      <body className={`${assistant.variable} ${dmSans.variable} font-sans antialiased`}>
-        {children}
+      <body className={`${assistant.variable} ${dmSans.variable} font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white`}>
+        <Header />
+        <main>{children}</main>
+        <Footer />
         <Analytics />
       </body>
     </html>

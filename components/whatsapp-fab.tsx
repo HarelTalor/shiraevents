@@ -1,7 +1,7 @@
 "use client"
 
 export function WhatsappFab() {
-  const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972500000000";
+  const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972547429766";
   return (
     <a
       href={`https://wa.me/${phoneNumber}`}
